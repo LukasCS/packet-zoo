@@ -1,0 +1,29 @@
+; The zoo. Served by 127.53.0.3 (ns1.zoo.test.) and 127.53.0.4 (ns.zoo.test.).
+$ORIGIN zoo.test.
+$TTL 300
+@               IN SOA  ns1.zoo.test. keeper.zoo.test. (
+                        2026121001 3600 600 86400 60 )
+@               IN NS   ns1.zoo.test.
+@               IN MX   10 mail
+ns1             IN A    127.53.0.3
+ns              IN A    127.53.0.4
+mail            IN A    192.0.2.25
+
+www             IN A    192.0.2.80
+                IN AAAA 2001:db8::80
+penguins        IN CNAME www
+lion            IN CNAME parrot.aviary.test.   ; points into another zone
+loop1           IN CNAME loop2
+loop2           IN CNAME loop1
+@               IN TXT  "Packet Zoo lab zone" "please do not feed the packets"
+
+; an empty non-terminal: reptiles.zoo.test. exists only because of the name below it
+snake.reptiles  IN A    192.0.2.31
+
+; a long TXT answer that does not fit into 512 bytes of UDP (tests truncation and TCP)
+big             IN TXT  "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+                IN TXT  "1123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+                IN TXT  "2123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+                IN TXT  "3123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+                IN TXT  "4123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+                IN TXT  "5123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"

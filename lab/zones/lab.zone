@@ -1,0 +1,5 @@
+$ORIGIN lab.
+$TTL 86400
+@       IN SOA  a.root.lab. hostmaster.root.lab. 1 1800 900 604800 3600
+@       IN NS   a.root.lab.
+a.root  IN A    127.53.0.1

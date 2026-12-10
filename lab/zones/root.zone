@@ -1,0 +1,18 @@
+; The root zone of the lab. Real root servers are replaced by 127.53.0.1.
+$ORIGIN .
+$TTL 86400
+@               IN SOA  a.root.lab. hostmaster.root.lab. (
+                        2026121001 ; serial
+                        1800       ; refresh
+                        900        ; retry
+                        604800     ; expire
+                        86400 )    ; minimum
+@               IN NS   a.root.lab.
+
+; the "lab." zone only holds the name of the root server
+lab.            IN NS   a.root.lab.
+a.root.lab.     IN A    127.53.0.1
+
+; delegation of test. to its own server, with glue
+test.           IN NS   ns1.nic.test.
+ns1.nic.test.   IN A    127.53.0.2

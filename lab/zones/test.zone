@@ -1,0 +1,14 @@
+; The top level domain "test." (reserved for testing by RFC 2606).
+$ORIGIN test.
+$TTL 86400
+@               IN SOA  ns1.nic.test. hostmaster.nic.test. 2026121001 1800 900 604800 3600
+@               IN NS   ns1.nic.test.
+ns1.nic         IN A    127.53.0.2
+
+; zoo.test. has its server inside itself, so it needs glue
+zoo             IN NS   ns1.zoo
+ns1.zoo         IN A    127.53.0.3
+
+; aviary.test. is served by a name server in another zone (no glue here):
+; a resolver must first find the address of ns.zoo.test. itself
+aviary          IN NS   ns.zoo.test.

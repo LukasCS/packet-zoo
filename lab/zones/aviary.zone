@@ -1,0 +1,6 @@
+$ORIGIN aviary.test.
+$TTL 300
+@        IN SOA  ns.zoo.test. keeper.zoo.test. 2026121001 3600 600 86400 60
+@        IN NS   ns.zoo.test.
+parrot   IN A    192.0.2.66
+owl      IN A    192.0.2.67
