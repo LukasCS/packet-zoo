@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tools for the labs
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bind9-dnsutils traceroute tcpdump iputils-ping iproute2
+      - name: Page check dependencies
+        run: npm ci --prefix tools
+      - name: All checks (needs root for network namespaces and port 53)
+        run: sudo -E env "PATH=$PATH" tools/check.sh
