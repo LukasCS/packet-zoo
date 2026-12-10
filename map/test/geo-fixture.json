@@ -1,0 +1,14 @@
+{
+  "target": "test data, not a measured route",
+  "target_ip": "1.1.1.1",
+  "method": "written by hand for the page check",
+  "started": "2026-12-10T00:00:00Z",
+  "hops": [
+    { "ttl": 1, "addr": "192.168.1.1", "rtt_ms": [0.8] },
+    { "ttl": 2, "addr": "200.27.0.1", "rtt_ms": [3.1, 2.9] },
+    { "ttl": 3, "addr": "190.98.200.1", "rtt_ms": [4.0] },
+    { "ttl": 4, "rtt_ms": [] },
+    { "ttl": 5, "addr": "8.8.8.8", "rtt_ms": [9.5] },
+    { "ttl": 6, "addr": "1.1.1.1", "rtt_ms": [180.0], "reached": true }
+  ]
+}

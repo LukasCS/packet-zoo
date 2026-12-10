@@ -189,16 +189,16 @@ func TestAuthoritativeAnswers(t *testing.T) {
 		addLen int
 	}{
 		{zoo, "www.zoo.test.", TypeA, RcodeSuccess, true, 1, 0, 0},
-		{zoo, "WWW.Zoo.Test.", TypeA, RcodeSuccess, true, 1, 0, 0},             // names are case insensitive
-		{zoo, "penguins.zoo.test.", TypeA, RcodeSuccess, true, 2, 0, 0},        // CNAME followed inside the zone
-		{zoo, "penguins.zoo.test.", TypeCNAME, RcodeSuccess, true, 1, 0, 0},    // the CNAME itself
-		{zoo, "lion.zoo.test.", TypeA, RcodeSuccess, true, 1, 0, 0},            // CNAME out of the zone: stop
-		{zoo, "nothing.zoo.test.", TypeA, RcodeNXDomain, true, 0, TypeSOA, 0},  // NXDOMAIN with SOA
-		{zoo, "www.zoo.test.", TypeMX, RcodeSuccess, true, 0, TypeSOA, 0},      // NODATA
-		{zoo, "reptiles.zoo.test.", TypeA, RcodeSuccess, true, 0, TypeSOA, 0},  // empty non-terminal
-		{zoo, "zoo.test.", TypeMX, RcodeSuccess, true, 1, 0, 1},                // MX with the mail host's address
-		{zoo, "loop1.zoo.test.", TypeA, RcodeServFail, false, 2, 0, 0},         // CNAME loop
-		{test, "www.zoo.test.", TypeA, RcodeSuccess, false, 0, TypeNS, 1},      // referral with glue
+		{zoo, "WWW.Zoo.Test.", TypeA, RcodeSuccess, true, 1, 0, 0},              // names are case insensitive
+		{zoo, "penguins.zoo.test.", TypeA, RcodeSuccess, true, 2, 0, 0},         // CNAME followed inside the zone
+		{zoo, "penguins.zoo.test.", TypeCNAME, RcodeSuccess, true, 1, 0, 0},     // the CNAME itself
+		{zoo, "lion.zoo.test.", TypeA, RcodeSuccess, true, 1, 0, 0},             // CNAME out of the zone: stop
+		{zoo, "nothing.zoo.test.", TypeA, RcodeNXDomain, true, 0, TypeSOA, 0},   // NXDOMAIN with SOA
+		{zoo, "www.zoo.test.", TypeMX, RcodeSuccess, true, 0, TypeSOA, 0},       // NODATA
+		{zoo, "reptiles.zoo.test.", TypeA, RcodeSuccess, true, 0, TypeSOA, 0},   // empty non-terminal
+		{zoo, "zoo.test.", TypeMX, RcodeSuccess, true, 1, 0, 1},                 // MX with the mail host's address
+		{zoo, "loop1.zoo.test.", TypeA, RcodeServFail, false, 2, 0, 0},          // CNAME loop
+		{test, "www.zoo.test.", TypeA, RcodeSuccess, false, 0, TypeNS, 1},       // referral with glue
 		{test, "parrot.aviary.test.", TypeA, RcodeSuccess, false, 0, TypeNS, 0}, // referral, glue lives elsewhere
 	}
 	for _, c := range cases {

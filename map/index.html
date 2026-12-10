@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet Zoo: route map</title>
+<style>
+  :root { --bg: #0f1419; --panel: #182029; --text: #e6e9ec; --muted: #94a0ab; --land: #2b3a47; --line: #f2b544; --bad: #e5534b; --ok: #57ab5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  header, main, footer { max-width: 1100px; margin: 0 auto; padding: 12px 16px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  p { color: var(--muted); margin: 4px 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  select, label.file { background: var(--panel); color: var(--text); border: 1px solid #33414e; border-radius: 6px; padding: 6px 10px; }
+  label.file input { display: none; }
+  svg { width: 100%; height: auto; background: #0b2233; border-radius: 8px; display: block; }
+  .land { fill: var(--land); }
+  .borders { fill: none; stroke: #3c4e5d; stroke-width: 0.4; }
+  .leg { fill: none; stroke: var(--line); stroke-width: 1.6; }
+  .hop { fill: var(--line); stroke: #000; stroke-width: 0.6; }
+  .hop.bad { fill: var(--bad); }
+  .hop-label { fill: var(--text); font-size: 9px; paint-order: stroke; stroke: #000; stroke-width: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #26323d; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bad-text { color: var(--bad); }
+  .ok-text { color: var(--ok); }
+  #summary { margin-top: 8px; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Route map</h1>
+  <p>Every router between a computer and a host, found with <code>hops</code> (the Packet Zoo traceroute), placed with
+  a free IP location database. A red dot is a place that the measured round trip rules out: light in fibre is not fast enough to get there and back.</p>
+  <div class="bar">
+    <select id="pick" aria-label="Saved routes"></select>
+    <label class="file">Open a route file (.json)<input id="file" type="file" accept=".json,application/json"></label>
+  </div>
+</header>
+<main>
+  <svg id="map" viewBox="0 0 1000 500" role="img" aria-label="World map with the route">
+    <path class="land" id="land"></path>
+    <path class="borders" id="borders"></path>
+    <g id="legs"></g>
+    <g id="hops"></g>
+  </svg>
+  <div id="summary"></div>
+  <table>
+    <thead><tr><th>TTL</th><th>Router</th><th>Best round trip</th><th>Place</th><th>Check</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer>
+  <p>Make your own: <code>hops -geo dbip-city-ipv4.mmdb -json route.json example.com</code>, then open the file above.
+  Land outlines: Natural Earth. <a href="https://db-ip.com" style="color:var(--muted)">IP Geolocation by DB-IP</a>.</p>
+</footer>
+<script src="world.js"></script>
+<script src="route.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

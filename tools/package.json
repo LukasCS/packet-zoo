@@ -1,0 +1,11 @@
+{
+  "name": "packet-zoo-tools",
+  "private": true,
+  "description": "Helpers: make_world.mjs builds map/world.js, see_it_run.mjs checks the map page in jsdom.",
+  "type": "module",
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
