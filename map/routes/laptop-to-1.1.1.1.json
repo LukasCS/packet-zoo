@@ -1,0 +1,120 @@
+{
+  "target": "1.1.1.1",
+  "target_ip": "1.1.1.1",
+  "method": "ICMP echo with IcmpSendEcho (Windows)",
+  "started": "2026-12-11T21:14:51.0221186Z",
+  "hops": [
+    {
+      "ttl": 1,
+      "addr": "192.168.1.1",
+      "rtt_ms": [
+        0.52,
+        1.053,
+        0.52
+      ]
+    },
+    {
+      "ttl": 2,
+      "addr": "190.82.176.1",
+      "rtt_ms": [
+        2.591,
+        5.068,
+        5.665
+      ],
+      "place": {
+        "city": "Alto Hospicio",
+        "region": "Tarapaca",
+        "country": "CL",
+        "lat": -20.268699645996094,
+        "lon": -70.10489654541016
+      }
+    },
+    {
+      "ttl": 3,
+      "addr": "10.50.1.57",
+      "rtt_ms": [
+        27.41,
+        34.152,
+        29.889
+      ]
+    },
+    {
+      "ttl": 4,
+      "addr": "10.50.1.58",
+      "rtt_ms": [
+        29.279,
+        37.412,
+        31.596
+      ]
+    },
+    {
+      "ttl": 5,
+      "addr": "5.53.1.62",
+      "rtt_ms": [
+        27.087,
+        32.698,
+        27.615
+      ],
+      "place": {
+        "city": "Madrid",
+        "region": "Madrid",
+        "country": "ES",
+        "lat": 40.51559829711914,
+        "lon": -3.662339925765991
+      }
+    },
+    {
+      "ttl": 6,
+      "addr": "94.142.97.92",
+      "rtt_ms": [
+        29.079,
+        29.025,
+        28.999
+      ],
+      "place": {
+        "city": "Madrid",
+        "region": "Madrid",
+        "country": "ES",
+        "lat": 40.51559829711914,
+        "lon": -3.662339925765991
+      }
+    },
+    {
+      "ttl": 7,
+      "rtt_ms": []
+    },
+    {
+      "ttl": 8,
+      "addr": "162.158.225.25",
+      "rtt_ms": [
+        29.445,
+        28.817,
+        35.429
+      ],
+      "place": {
+        "city": "Santiago",
+        "region": "Santiago Metropolitan",
+        "country": "CL",
+        "lat": -33.44889831542969,
+        "lon": -70.66929626464844
+      }
+    },
+    {
+      "ttl": 9,
+      "addr": "1.1.1.1",
+      "rtt_ms": [
+        28.049,
+        28.738,
+        29.288
+      ],
+      "reached": true,
+      "place": {
+        "city": "Sydney",
+        "region": "New South Wales",
+        "country": "AU",
+        "lat": -33.86880111694336,
+        "lon": 151.20899963378906
+      }
+    }
+  ]
+}

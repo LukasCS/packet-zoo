@@ -11,7 +11,7 @@
 3. On Windows: hops.exe (built for Windows in the container) traces 1.1.1.1 and is compared with tracert. Only the
    counts are printed; the addresses of the route (the home router and the provider) are not printed or saved.
 4. The map page in Chrome: land drawn, the lab route listed with 4 rows and no dots, a placed route drawn as dots
-   and lines, no script errors.
+   and lines, the published real route (map/routes/laptop-to-1.1.1.1.json) picked from the list, no script errors.
 
 Needs Docker, Node (npm), Playwright and an installed Chrome. Exit code 1 when a check fails.
 """
@@ -147,8 +147,18 @@ def page_checks(p, url, placed_file):
         bad = page.locator("#hops circle.bad").count()
         check("hops the round trip rules out are red, and the summary says how many",
               f"{bad} placed where the round trip cannot reach" in page.locator("#summary").text_content(), f"{bad} red")
-        if not url.startswith("https"):
-            page.screenshot(path=ROOT / "docs" / "map.png")
+    real = json.loads((ROOT / "map" / "routes" / "laptop-to-1.1.1.1.json").read_text(encoding="utf-8"))
+    placed = sum(1 for h in real["hops"] if h.get("place"))
+    page.select_option("#pick", "laptop-to-1.1.1.1.json")
+    page.wait_for_function(f"document.querySelectorAll('#hops circle').length === {placed}")
+    page.wait_for_timeout(300)
+    rows = page.locator("#rows tr").count()
+    bad = page.locator("#hops circle.bad").count()
+    check("the real laptop route to 1.1.1.1 can be picked: a row per hop, a dot per placed hop, the impossible places red",
+          rows == len(real["hops"]) and bad >= 1 and f"{bad} placed where the round trip cannot reach" in page.locator("#summary").text_content(),
+          f"{rows} hops, {placed} placed, {bad} red")
+    if not url.startswith("https"):
+        page.screenshot(path=ROOT / "docs" / "map.png")
     check("no script errors", not problems, "; ".join(problems))
     browser.close()
 

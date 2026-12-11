@@ -124,7 +124,16 @@ runs all of it: 12 of 12.
 | `hops` on Windows to 1.1.1.1 against `tracert -d` | 9 hops each, target reached; 8 of 9 the same router. At hop 7 the two tools saw different routers, and over 3 more runs each tool saw 2 different routers there: a load-balanced hop |
 | The map page in Chrome | land drawn, the lab route as 4 rows without dots, a placed route as one dot per placed hop and lines between them, red dots matching the summary, no script errors |
 
-The real route from the laptop is not published: its first hops are a home router and an internet provider.
+The real route from the laptop is on the map page (pick "Real internet" in the list;
+`map/routes/laptop-to-1.1.1.1.json`), traced with `hops -geo` on 2026-12-11. 9 hops, 5 of them placed by
+DB-IP. The physics test marks 3 places as impossible, which is the point of the page:
+
+- hops 5 and 6 are placed in Madrid, but they answer in 27 to 29 ms, so they stand at most about 2,900 km
+  away, and Madrid is about 10,000 km away. The addresses belong to a Spanish
+  carrier's network, so the database gives the owner's home, not the router's place.
+- hop 9, 1.1.1.1 itself, is placed in Sydney. 1.1.1.1 is anycast: the same address is announced from many
+  cities, and the answer in 28 ms came from a nearby one. The hop before it (162.158.225.25, Cloudflare)
+  is placed in Santiago, which fits its round trip.
 
 Two faults showed up only here and are fixed:
 

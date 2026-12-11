@@ -1,3 +1,4 @@
 [
-  { "file": "lab-4-routers.json", "title": "Lab: 4 routers in Linux network namespaces (private addresses, so no places)" }
+  { "file": "lab-4-routers.json", "title": "Lab: 4 routers in Linux network namespaces (private addresses, so no places)" },
+  { "file": "laptop-to-1.1.1.1.json", "title": "Real internet: a home laptop in northern Chile to 1.1.1.1 (2026-12-11, DB-IP places)" }
 ]
