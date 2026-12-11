@@ -79,6 +79,11 @@ expect "the last hop is marked as the target" "true" "$(python3 -c 'import json,
 ip netns exec pz-r2 iptables -A OUTPUT -p icmp --icmp-type time-exceeded -j DROP
 ip netns exec pz-client "$BIN/hops" -n -w 300ms 10.92.4.2 > "$OUT/hops-silent.txt"
 expect "a router that stays silent is shown as * and the trace goes on" "10.92.1.1 * 10.92.3.2 10.92.4.2" "$(awk 'NR>1{print $2}' "$OUT/hops-silent.txt" | tr '\n' ' ' | sed 's/ $//')"
+# Linux sends "no route" (ICMP net unreachable) at most once a second per host (ip_error, burst 5), and that limit
+# shares its tokens with the ICMP limiter the probes above just used, so without a pause the answer is sometimes
+# not sent at all (measured 2026-12-11 on Linux 6.18: 4 to 6 of 8 runs without the pause, 8 of 8 with it). The limit
+# (net.ipv4.route.error_cost) cannot be changed inside a network namespace.
+sleep 1.5
 ip netns exec pz-client "$BIN/hops" -n -max 5 -w 300ms 10.92.9.9 > "$OUT/hops-unreach.txt"
 expect "a router without a route ends the trace with 'unreachable'" "1" "$(grep -c 'destination unreachable' "$OUT/hops-unreach.txt")"
 lab/route-lab.sh down

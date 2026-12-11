@@ -1,0 +1,13 @@
+# Everything tools/check.sh needs, in one image: Go 1.26, Node 24, dig, traceroute, tcpdump, ping, ip, iptables.
+# The labs need network namespaces and port 53, so the container runs with --privileged:
+#   docker build -f tools/Dockerfile.check -t packetzoo-check tools
+#   docker run --rm --privileged -v "$PWD:/src" -w /src packetzoo-check sh -c "npm ci --prefix tools && tools/check.sh"
+FROM node:24-bookworm-slim AS node
+FROM golang:1.26-bookworm
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends bind9-dnsutils traceroute tcpdump iputils-ping iproute2 iptables python3 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+ENV GOFLAGS=-buildvcs=false

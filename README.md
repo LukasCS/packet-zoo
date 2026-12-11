@@ -66,8 +66,8 @@ route to 10.92.4.2 (10.92.4.2), UDP probes, ICMP answers read with IP_RECVERR (L
 - On Linux, `hops` sends UDP packets with TTL 1, 2, 3 ... and reads the routers' ICMP answers from the socket's
   error queue (`IP_RECVERR`). This needs no root rights and no raw socket.
 - On Windows it uses `IcmpSendEcho` from `iphlpapi.dll`, the call `tracert` uses, which also needs no
-  administrator rights. **This part is only compiled (the check builds `hops` for Windows); it has not been
-  run.**
+  administrator rights. Run on a Windows 11 laptop to 1.1.1.1: 9 hops, the target reached, as many hops as
+  `tracert -d`, 8 of the 9 routers the same address (see "Measured on a laptop").
 - `hops -geo dbip-city-ipv4.mmdb -json route.json HOST` places every router with the free DB-IP "IP to City
   Lite" database (CC BY 4.0). `geo/mmdb.go` reads the MaxMind DB format itself.
 - `map/index.html` draws a route file on a world map (Natural Earth outlines, no map service). It also tests
@@ -106,10 +106,35 @@ The benchmark client opens a new UDP socket for every query, so the answer rates
 the same 4 cores; they are not the limit of the server alone. The rates differed by up to
 about 25% from run to run on this shared machine, so the table gives the range.
 
-**Not measured here:** the build machine has no route to the real internet for DNS or traceroute packets (its
-outbound DNS is answered by the hosting provider), so neither the resolver nor `hops` has been run against the
-real internet from it, and the route map has no real route yet. The map page was checked in jsdom (a page
-model for Node), not in a real browser, because no browser could be installed on the build machine.
+The build machine had no route to the real internet for DNS or traceroute packets, and no browser. Those parts
+were run later on a laptop, below.
+
+## Measured on a laptop
+
+Windows 11 laptop (Intel Core Ultra 9 275HX), on 2026-12-11. The Linux parts ran in Docker Desktop (Linux 6.18
+in WSL 2) in the image `tools/Dockerfile.check`, the container limited to 4 CPUs. `python tools/see_it_run.py`
+runs all of it: 12 of 12.
+
+| What | Result |
+|---|---|
+| `tools/check.sh` with the DB-IP city database | 29 of 29 checks |
+| Authoritative server, 50,000 queries, 32 at a time, 3 runs | 62,800 to 64,500 answers per second, median answer time 0.18 to 0.19 ms, 99th percentile 2.2 ms |
+| Recursive resolver answering from its cache, same load, 3 runs | 62,200 to 63,800 answers per second, median 0.18 to 0.19 ms, 99th percentile 2.3 ms |
+| Recursive resolver on the **real internet**, starting at the real root servers, 6 names, compared with the answers of 1.1.1.1 | 6 of 6 the same status and records: A, AAAA, MX, a CNAME chain (www.wikipedia.org, 6 queries), a delegation without glue (ns1.google.com, 8 queries), NXDOMAIN |
+| `hops` on Windows to 1.1.1.1 against `tracert -d` | 9 hops each, target reached; 8 of 9 the same router. At hop 7 the two tools saw different routers, and over 3 more runs each tool saw 2 different routers there: a load-balanced hop |
+| The map page in Chrome | land drawn, the lab route as 4 rows without dots, a placed route as one dot per placed hop and lines between them, red dots matching the summary, no script errors |
+
+The real route from the laptop is not published: its first hops are a home router and an internet provider.
+
+Two faults showed up only here and are fixed:
+
+- The world map drew a band across Asia in Chrome. `tools/make_world.mjs` split shapes that cross the 180th
+  meridian into open pieces, and SVG fills every piece as if a straight line closed it. The outlines are now
+  drawn with `d3-geo`, which cuts such shapes and closes them along the edge of the map. jsdom draws no pixels,
+  so the earlier check could not see it.
+- The check "a router without a route ends the trace with 'unreachable'" failed in some runs. Linux
+  sends "no route" at most about once a second per host, and the trace before it had just used that allowance.
+  `tools/check.sh` now waits 1.5 s before that trace: 8 of 8 runs passed, against 4 to 6 of 8 without the wait.
 
 ## Run it
 
@@ -139,13 +164,15 @@ sudo tools/check.sh [path/to/dbip-city-ipv4.mmdb]
 ```
 
 `tools/check.sh` runs the Go and Node tests, the dig checks, the route lab against `traceroute`, the map page
-in jsdom, and the WireGuard lab, and stops at the first failure. GitHub Actions runs the same script on every
-push (`.github/workflows/check.yml`).
+in jsdom, and the WireGuard lab, and stops at the first failure. `python tools/see_it_run.py` (Docker,
+Playwright, Chrome) runs that script in Docker, the real-internet resolver comparison, `hops` on Windows
+against `tracert`, and the map page in Chrome. GitHub Actions runs `tools/check.sh` and the map page in Chrome
+on every push (`.github/workflows/check.yml`).
 
 ## Data
 
 - Land outlines: Natural Earth 1:110m (public domain), through the `world-atlas` package; `map/world.js` is
-  made by `tools/make_world.mjs`.
+  made by `tools/make_world.mjs` with `d3-geo`.
 - IP locations: [IP Geolocation by DB-IP](https://db-ip.com), CC BY 4.0. The database is not part of this
   repository.
 - All addresses in the lab zones are from the ranges reserved for documentation (192.0.2.0/24, 2001:db8::/32)
