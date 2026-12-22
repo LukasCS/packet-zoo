@@ -190,3 +190,7 @@ on every push (`.github/workflows/check.yml`).
 ## License
 
 MIT. See `LICENSE`.
+
+## Screenshots
+
+![The map of the recorded network traffic](docs/map.png)
